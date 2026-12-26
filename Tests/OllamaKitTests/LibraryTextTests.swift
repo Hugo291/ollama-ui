@@ -9,6 +9,7 @@ struct LibraryTextTests {
         #expect(LibraryText.age("11 months ago", french: true) == "il y a 11 mois")
         #expect(LibraryText.age("1 year ago", french: true) == "il y a 1 an")
         #expect(LibraryText.age("an hour ago", french: true) == "il y a 1 heure")
+        #expect(LibraryText.age("December 15, 2026", french: true) == "15 décembre 2026")
         #expect(LibraryText.age("yesterday", french: true) == "hier")
         #expect(LibraryText.age("Updated recently", french: true) == "Updated recently")
         #expect(LibraryText.size("5.2GB", french: true) == "5,2\u{00A0}Go")

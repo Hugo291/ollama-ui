@@ -33,6 +33,20 @@ public struct RegistryClient: Sendable {
         }
     }
 
+    /// Bytes a pull of this model downloads when no part of it is installed.
+    public func downloadSize(of reference: ModelReference) async throws -> Int64 {
+        struct Manifest: Decodable {
+            struct Layer: Decodable { let size: Int64 }
+            let layers: [Layer]
+        }
+        guard let url = reference.manifestURL else { throw OllamaError.invalidServerURL }
+        var request = URLRequest(url: url, timeoutInterval: 20)
+        request.setValue("application/vnd.docker.distribution.manifest.v2+json", forHTTPHeaderField: "Accept")
+        let (data, response) = try await session.data(for: request)
+        try OllamaClient.validate(response, data: data)
+        return try JSONDecoder().decode(Manifest.self, from: data).layers.reduce(0) { $0 + $1.size }
+    }
+
     public func remoteDigest(for reference: ModelReference) async throws -> String {
         guard let url = reference.manifestURL else { throw OllamaError.invalidServerURL }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)

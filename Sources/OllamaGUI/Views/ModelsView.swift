@@ -101,6 +101,9 @@ struct ModelsView: View {
     private var subtitle: String {
         guard app.hasLoadedModels else { return "" }
         var parts = [String(localized: "\(app.models.count) models"), Format.bytes(app.diskUsage)]
+        if let free = app.freeDiskSpace {
+            parts.append(String(localized: "\(Format.bytes(free)) free"))
+        }
         let updates = app.availableUpdates.count
         if updates > 0 {
             parts.append(String(localized: "\(updates) updates available"))

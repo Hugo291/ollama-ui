@@ -64,7 +64,7 @@ struct MenuBarContent: View {
 
         Divider()
 
-        Button("Open Ollama GUI") {
+        Button("Open Ollama UI") {
             showMainWindow()
         }
         .keyboardShortcut("o")
@@ -75,7 +75,7 @@ struct MenuBarContent: View {
 
         Divider()
 
-        Button("Quit Ollama GUI") {
+        Button("Quit Ollama UI") {
             NSApp.terminate(nil)
         }
         .keyboardShortcut("q")

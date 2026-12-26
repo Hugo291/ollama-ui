@@ -37,9 +37,10 @@ struct DiscoverView: View {
 
         HSplitView {
             resultsList
-                .frame(minWidth: 300, idealWidth: 380, maxWidth: 560)
+                .frame(minWidth: 280, idealWidth: 340, maxWidth: 560)
             detail
-                .frame(minWidth: 380, maxWidth: .infinity, maxHeight: .infinity)
+                .frame(minWidth: 400, maxWidth: .infinity, maxHeight: .infinity)
+                .layoutPriority(1)
         }
         .navigationTitle(Text("Discover"))
         .navigationSubtitle(Text(verbatim: "ollama.com"))
@@ -265,10 +266,16 @@ private struct LibraryModelDetail: View {
 
     private var filteredTags: [LibraryTag] {
         let query = tagFilter.trimmingCharacters(in: .whitespaces)
+        let tags = app.isLocalServer && app.discover.onlyFitting ? self.tags.filter(canRun) : self.tags
         guard !query.isEmpty else { return tags }
         return tags.filter { tag in
             tag.name.localizedCaseInsensitiveContains(query) || tag.badges.contains { $0.localizedCaseInsensitiveContains(query) }
         }
+    }
+
+    /// Cloud models have no size: they run elsewhere.
+    private func canRun(_ tag: LibraryTag) -> Bool {
+        tag.downloadSize.map { MemoryFit(downloadSize: $0, available: ThisMac.modelMemory) != .tooBig } ?? true
     }
 
     @ViewBuilder
@@ -285,11 +292,15 @@ private struct LibraryModelDetail: View {
                 Button("Try Again") { Task { await loadTags() } }
             }
         } else {
+            @Bindable var discover = app.discover
             VStack(spacing: 0) {
                 HStack {
                     Text("Tags")
                         .font(.headline)
                     Spacer()
+                    if app.isLocalServer {
+                        Toggle("Only what fits this Mac", isOn: $discover.onlyFitting)
+                    }
                     TextField("Filter tags", text: $tagFilter)
                         .textFieldStyle(.roundedBorder)
                         .frame(maxWidth: 200)
@@ -306,27 +317,32 @@ private struct LibraryModelDetail: View {
                                 Badge(verbatim: badge)
                             }
                         }
+                        .help(Text(verbatim: tag.input.map { LibraryText.input($0, french: app.discover.french) } ?? ""))
                     }
-                    .width(min: 100, ideal: 150)
+                    .width(min: 100, ideal: 130)
+                    // Before the other columns, so that a narrow window never hides it.
+                    TableColumn("") { tag in
+                        TagAction(tag: tag)
+                    }
+                    .width(min: 104, ideal: 104)
                     TableColumn("Size") { tag in
                         Text(verbatim: tag.size.map { LibraryText.size($0, french: app.discover.french) } ?? "—")
                             .monospacedDigit()
                             .help(Text(verbatim: tag.size.map { LibraryText.size($0, french: app.discover.french) } ?? ""))
                     }
-                    .width(min: 56, ideal: 76)
+                    .width(min: 56, ideal: 100)
+                    TableColumn("This Mac") { tag in
+                        if app.isLocalServer, let size = tag.downloadSize {
+                            MemoryFitLabel(downloadSize: size)
+                        } else {
+                            Text(verbatim: "—")
+                        }
+                    }
+                    .width(min: 64, ideal: 88)
                     TableColumn("Context") { tag in
                         Text(verbatim: shortContext(tag.context))
                     }
                     .width(min: 44, ideal: 60)
-                    TableColumn("Input") { tag in
-                        Text(verbatim: tag.input.map { LibraryText.input($0, french: app.discover.french) } ?? "—")
-                            .foregroundStyle(.secondary)
-                    }
-                    .width(min: 56, ideal: 90)
-                    TableColumn("") { tag in
-                        TagAction(tag: tag)
-                    }
-                    .width(min: 104, ideal: 112)
                 }
             }
         }

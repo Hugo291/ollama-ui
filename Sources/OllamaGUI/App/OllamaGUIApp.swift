@@ -8,7 +8,7 @@ struct OllamaGUIApp: App {
     private var app: AppModel { .shared }
 
     var body: some Scene {
-        Window("Ollama GUI", id: "main") {
+        Window("Ollama UI", id: "main") {
             ContentView()
                 .frame(minWidth: 880, minHeight: 540)
         }
@@ -25,7 +25,7 @@ struct OllamaGUIApp: App {
             MenuBarContent()
         } label: {
             Image(systemName: app.running.isEmpty ? "square.stack.3d.up" : "square.stack.3d.up.fill")
-                .accessibilityLabel(Text("Ollama GUI"))
+                .accessibilityLabel(Text("Ollama UI"))
         }
         .menuBarExtraStyle(.menu)
     }

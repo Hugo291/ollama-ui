@@ -79,13 +79,15 @@ final class AppModel {
     private(set) var models: [OllamaModel] = []
     private(set) var running: [RunningModel] = []
     private(set) var hasLoadedModels = false
+    /// Free space on the disk that holds the models; `nil` for a server on another machine.
+    private(set) var freeDiskSpace: Int64?
     private(set) var updates: [String: UpdateStatus] = [:]
     private(set) var isCheckingUpdates = false
     private(set) var lastUpdateCheck: Date?
     private(set) var ollamaUpdateState: OllamaUpdateState = .idle
     var ollamaInstallProgress = OllamaInstallProgress()
     var selectedOllamaReleaseTag: String?
-    /// A newer release of Ollama GUI, when there is one.
+    /// A newer release of Ollama UI, when there is one.
     private(set) var appUpdate: OllamaRelease?
     /// Download progress of the app update being installed.
     private(set) var appUpdateProgress: Double?
@@ -117,6 +119,9 @@ final class AppModel {
     #endif
 
     @ObservationIgnored private var detailsCache: [String: ModelShowResponse] = [:]
+    /// Told by the server through an installed model, because OLLAMA_MODELS may point to another disk.
+    /// `nil` until then: a guess could refuse a pull that has room.
+    @ObservationIgnored private var modelsFolder: String?
     @ObservationIgnored private var monitorTask: Task<Void, Never>?
     @ObservationIgnored private var refreshCount = 0
     @ObservationIgnored private var didRunLaunchUpdateCheck = false
@@ -134,6 +139,10 @@ final class AppModel {
             }
             Task { await self.refreshModels() }
         }
+        downloads.freeSpace = { [weak self] serverID in
+            guard let self, serverID == self.settings.selectedServerID, self.isLocalServer else { return nil }
+            return self.modelsFolder.flatMap(ThisMac.freeSpace)
+        }
         startMonitoring()
 
         let defaults = UserDefaults.standard
@@ -149,6 +158,9 @@ final class AppModel {
             }
         }
     }
+
+    /// Whether the models run on this Mac, so that its memory and disk are the ones that count.
+    var isLocalServer: Bool { settings.currentServer.isLocal }
 
     var client: OllamaClient { OllamaClient(baseURL: settings.currentServer.url) }
 
@@ -200,9 +212,20 @@ final class AppModel {
             let names = Set(models.map(\.name))
             pruneSelection()
             updates = updates.filter { names.contains($0.key) }
+            await refreshDiskSpace()
         } catch {
             // The next refresh reports connection problems.
         }
+    }
+
+    private func refreshDiskSpace() async {
+        guard isLocalServer else { return }
+        let serverID = settings.selectedServerID
+        if let model = models.first(where: { !$0.isCloud }), let folder = try? await details(for: model).modelsFolder,
+           serverID == settings.selectedServerID {
+            modelsFolder = folder
+        }
+        freeDiskSpace = modelsFolder.flatMap(ThisMac.freeSpace)
     }
 
     func refreshRunning() async {
@@ -224,6 +247,8 @@ final class AppModel {
         running = []
         updates = [:]
         hasLoadedModels = false
+        freeDiskSpace = nil
+        modelsFolder = nil
         modelSelection = []
         detailsCache = [:]
         didRunLaunchUpdateCheck = false
@@ -614,7 +639,7 @@ final class AppModel {
             exit(0)
         } catch {
             appUpdateProgress = nil
-            present(error, title: String(localized: "Ollama GUI could not be updated"))
+            present(error, title: String(localized: "Ollama UI could not be updated"))
         }
     }
 }

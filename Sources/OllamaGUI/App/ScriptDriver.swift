@@ -15,7 +15,7 @@ import SwiftUI
 /// read or written); `OLLAMA_GUI_V2_SETTINGS` points the version 2 import at a test file.
 /// Commands: `wait:seconds`, `section:name`, `select:name[,name…]`, `select-all`,
 /// `search:text`, `filter:all|local|cloud|vision|tools|thinking|embedding|image`, `reveal:name`,
-/// `discover-search:text`, `discover-select:library/name`, `discover-more`, `load:model`, `thinking:on|off`, `send`, `wait-reply`,
+/// `discover-search:text`, `discover-select:library/name`, `discover-more`, `discover-fit:on|off`, `pull:name`, `pull-sheet:name`, `load:model`, `thinking:on|off`, `send`, `wait-reply`,
 /// `delete-selection`, `cancel-dialogs`, `appearance:system|light|dark`, `size:width,height`,
 /// `chat:model`, `draft:text`, `markdown-sample`, `settings[:servers|general|off]`, `app-update`, `front`, `shot:name`, `print`, `quit`.
 @MainActor
@@ -82,6 +82,12 @@ enum ScriptDriver {
             app.discover.query = argument
         case "discover-select":
             app.discover.selection = argument
+        case "discover-fit":
+            app.discover.onlyFitting = argument != "off"
+        case "pull":
+            app.pull(argument)
+        case "pull-sheet":
+            app.presentPullSheet(prefill: argument)
         case "discover-more":
             app.discover.loadMore()
         case "select-all":

@@ -22,7 +22,7 @@ struct ContentView: View {
                         ProgressView(value: progress)
                             .progressViewStyle(.circular)
                             .controlSize(.small)
-                            .help(Text("Installing Ollama GUI \(release.version)…"))
+                            .help(Text("Installing Ollama UI \(release.version)…"))
                     } else {
                         Button {
                             Task { await app.installAppUpdate() }
@@ -31,7 +31,7 @@ struct ContentView: View {
                         }
                         .labelStyle(.titleAndIcon)
                         .buttonStyle(.borderedProminent)
-                        .help(Text("Install Ollama GUI \(release.version) and restart it"))
+                        .help(Text("Install Ollama UI \(release.version) and restart it"))
                     }
                 }
             }

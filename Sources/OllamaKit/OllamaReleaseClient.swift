@@ -1,6 +1,6 @@
 import Foundation
 
-/// A version published on GitHub: Ollama, or Ollama GUI itself.
+/// A version published on GitHub: Ollama, or Ollama UI itself.
 public struct OllamaRelease: Decodable, Equatable, Sendable {
     public struct Asset: Decodable, Equatable, Sendable {
         public let name: String
@@ -51,14 +51,14 @@ public struct OllamaRelease: Decodable, Equatable, Sendable {
 }
 
 /// Reads Ollama's official GitHub releases and selects the appropriate update channel.
-/// Also finds the updates of Ollama GUI itself.
+/// Also finds the updates of Ollama UI itself.
 public struct OllamaReleaseClient: Sendable {
-    /// The archive attached to every Ollama GUI release.
-    public static let appArchiveName = "OllamaGUI-macOS.zip"
+    /// The archive attached to every Ollama UI release.
+    public static let appArchiveName = "OllamaUI-macOS.zip"
 
     private let session: URLSession
     private let releasesURL = URL(string: "https://api.github.com/repos/ollama/ollama/releases?per_page=100")!
-    private let appReleaseURL = URL(string: "https://api.github.com/repos/Hugo291/ollama-gui/releases/latest")!
+    private let appReleaseURL = URL(string: "https://api.github.com/repos/Hugo291/ollama-ui/releases/latest")!
 
     public init(session: URLSession = .shared) {
         self.session = session
@@ -81,7 +81,7 @@ public struct OllamaReleaseClient: Sendable {
         return Self.availableVersions(in: releases, includePrereleases: includePrereleases)
     }
 
-    /// The latest stable release of Ollama GUI, when it is newer than `currentVersion`.
+    /// The latest stable release of Ollama UI, when it is newer than `currentVersion`.
     public func appUpdate(for currentVersion: String) async throws -> OllamaRelease? {
         Self.appUpdate(for: currentVersion, in: try await fetch(appReleaseURL))
     }
@@ -95,7 +95,7 @@ public struct OllamaReleaseClient: Sendable {
     private func fetch<T: Decodable>(_ url: URL) async throws -> T {
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("ollama-gui", forHTTPHeaderField: "User-Agent")
+        request.setValue("ollama-ui", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await session.data(for: request)
         try OllamaClient.validate(response, data: data)
         return try JSONDecoder().decode(T.self, from: data)

@@ -1,4 +1,4 @@
-/* French translation of Ollama GUI. Keys are the English source strings. */
+/* French translation of Ollama UI. Keys are the English source strings. */
 
 "%@ of %@" = "%1$@ sur %2$@";
 "%@ pulls" = "%@ téléchargements";
@@ -65,6 +65,16 @@
 "Delete…" = "Supprimer…";
 "Digest" = "Empreinte";
 "Discover" = "Découvrir";
+"Not enough disk space: %@ to download, %@ free." = "Espace disque insuffisant : %@ à télécharger, %@ libres.";
+"Fits" = "Convient";
+"Fits in the %@ that this Mac can give to models." = "Tient dans les %@ que ce Mac peut donner aux modèles.";
+"Tight" = "Juste";
+"Close to the %@ that this Mac can give to models: use a short context and close other apps." = "Proche des %@ que ce Mac peut donner aux modèles : utilisez un contexte court et fermez d’autres apps.";
+"Too big" = "Trop gros";
+"Larger than the %@ that this Mac can give to models: it would be very slow, or not load." = "Dépasse les %@ que ce Mac peut donner aux modèles : il serait très lent, ou ne se chargerait pas.";
+"Only what fits this Mac" = "Seulement ce qui tient sur ce Mac";
+"%@ free" = "%@ libres";
+"%@ to download" = "%@ à télécharger";
 "Discover Models" = "Découvrir des modèles";
 "Download a model from the Ollama library" = "Télécharger un modèle depuis la bibliothèque Ollama";
 "Downloading…" = "Téléchargement…";
@@ -87,7 +97,6 @@
 "Generation" = "Génération";
 "Image" = "Image";
 "In Memory" = "En mémoire";
-"Input" = "Entrée";
 "Insert" = "Insertion";
 "Inspector" = "Inspecteur";
 "Installed" = "Installé";
@@ -136,17 +145,17 @@
 "Now" = "Maintenant";
 "OK" = "OK";
 "Ollama" = "Ollama";
-"Ollama GUI" = "Ollama GUI";
+"Ollama UI" = "Ollama UI";
 "Ollama has no rename: the model is copied under the new name, then the original name is removed. No data is downloaded again." = "Ollama ne sait pas renommer : le modèle est copié sous le nouveau nom, puis l’ancien nom est supprimé. Aucune donnée n’est retéléchargée.";
 "Ollama Is Not Reachable" = "Ollama est injoignable";
 "Ollama %@ is up to date." = "Ollama %@ est à jour.";
 "Ollama %@ was installed." = "Ollama %@ a été installé.";
-"Ollama GUI does not have permission to replace Ollama in Applications." = "Ollama GUI n’a pas l’autorisation de remplacer Ollama dans Applications.";
+"Ollama UI does not have permission to replace Ollama in Applications." = "Ollama UI n’a pas l’autorisation de remplacer Ollama dans Applications.";
 "Ollama was updated, but the new server did not start in time." = "Ollama a été mis à jour, mais le nouveau serveur n’a pas démarré à temps.";
 "Ollama will stop briefly while version %@ is installed, then restart automatically." = "Ollama s’arrêtera brièvement pendant l’installation de la version %@, puis redémarrera automatiquement.";
 "ollama.com" = "ollama.com";
 "Open Model Page" = "Ouvrir la page du modèle";
-"Open Ollama GUI" = "Ouvrir Ollama GUI";
+"Open Ollama UI" = "Ouvrir Ollama UI";
 "Options" = "Options";
 "Parameters" = "Paramètres";
 "Playground" = "Bac à sable";
@@ -162,7 +171,7 @@
 "Pull Model…" = "Télécharger un modèle…";
 "Pull the latest version of every outdated model" = "Télécharger la dernière version de chaque modèle obsolète";
 "Quantization" = "Quantification";
-"Quit Ollama GUI" = "Quitter Ollama GUI";
+"Quit Ollama UI" = "Quitter Ollama UI";
 "Reconnect" = "Se reconnecter";
 "Refresh" = "Actualiser";
 "Refresh status every" = "Actualiser l’état toutes les";
@@ -286,9 +295,9 @@
 "Ollama could not be stopped. The installed application has not been replaced." = "Impossible d’arrêter Ollama. L’application installée n’a pas été remplacée.";
 
 /* App updates */
-"Install Ollama GUI %@ and restart it" = "Installer Ollama GUI %@ et le redémarrer";
-"Installing Ollama GUI %@…" = "Installation d’Ollama GUI %@…";
-"Ollama GUI could not be updated" = "Impossible de mettre à jour Ollama GUI";
-"The downloaded archive does not contain this version of Ollama GUI." = "L’archive téléchargée ne contient pas cette version d’Ollama GUI.";
-"Ollama GUI cannot replace itself here. Move it to the Applications folder, then try again." = "Ollama GUI ne peut pas se remplacer ici. Déplacez-le dans le dossier Applications, puis réessayez.";
-"What's New in Ollama GUI %@" = "Nouveautés d’Ollama GUI %@";
+"Install Ollama UI %@ and restart it" = "Installer Ollama UI %@ et le redémarrer";
+"Installing Ollama UI %@…" = "Installation d’Ollama UI %@…";
+"Ollama UI could not be updated" = "Impossible de mettre à jour Ollama UI";
+"The downloaded archive does not contain this version of Ollama UI." = "L’archive téléchargée ne contient pas cette version d’Ollama UI.";
+"Ollama UI cannot replace itself here. Move it to the Applications folder, then try again." = "Ollama UI ne peut pas se remplacer ici. Déplacez-le dans le dossier Applications, puis réessayez.";
+"What's New in Ollama UI %@" = "Nouveautés d’Ollama UI %@";

@@ -91,7 +91,7 @@ struct OllamaReleaseTests {
     @Test func appUpdateIsANewerReleaseWithItsArchive() throws {
         let json = """
         {"tag_name":"v3.1.0","draft":false,"prerelease":false,"body":"## What's new",
-         "assets":[{"name":"OllamaGUI-macOS.zip","browser_download_url":"https://example.com/OllamaGUI-macOS.zip","size":3105552}]}
+         "assets":[{"name":"OllamaUI-macOS.zip","browser_download_url":"https://example.com/OllamaUI-macOS.zip","size":3105552}]}
         """
         let release = try JSONDecoder().decode(OllamaRelease.self, from: Data(json.utf8))
         #expect(release.notes == "## What's new")

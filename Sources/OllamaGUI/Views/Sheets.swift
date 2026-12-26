@@ -7,6 +7,7 @@ struct PullModelSheet: View {
     private var app: AppModel { .shared }
     @Environment(\.dismiss) private var dismiss
     @State private var name: String
+    @State private var downloadSize: Int64?
 
     init(initialName: String) {
         _name = State(initialValue: initialName)
@@ -35,6 +36,17 @@ struct PullModelSheet: View {
                 } else if isValid && app.isInstalled(trimmed) {
                     Label("Already installed: pulling it again updates it to the latest version.", systemImage: "info.circle")
                         .foregroundStyle(.secondary)
+                } else if let downloadSize {
+                    HStack(spacing: 10) {
+                        Text("\(Format.bytes(downloadSize)) to download")
+                        if app.isLocalServer {
+                            MemoryFitLabel(downloadSize: downloadSize)
+                            if let free = app.freeDiskSpace {
+                                Text("\(Format.bytes(free)) free")
+                                    .foregroundStyle(downloadSize > free ? .red : .secondary)
+                            }
+                        }
+                    }
                 } else {
                     Text("Examples: `gemma3`, `qwen3:8b`, `hf.co/unsloth/Qwen3-8B-GGUF:Q4_K_M`")
                         .foregroundStyle(.secondary)
@@ -58,6 +70,15 @@ struct PullModelSheet: View {
         }
         .padding(20)
         .frame(width: 480)
+        .task(id: trimmed) {
+            downloadSize = nil
+            guard let reference = ModelReference(trimmed), !reference.isCloudTag else { return }
+            // While the name is being typed.
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled else { return }
+            let size = try? await RegistryClient().downloadSize(of: reference)
+            if !Task.isCancelled { downloadSize = size }
+        }
     }
 
     private func submit() {
@@ -376,7 +397,7 @@ struct ReleaseNotesSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("What's New in Ollama GUI \(AppUpdater.currentVersion ?? "")")
+            Text("What's New in Ollama UI \(AppUpdater.currentVersion ?? "")")
                 .font(.title2.weight(.semibold))
             ScrollView {
                 MarkdownText(text: notes, showsImages: true)

@@ -21,15 +21,23 @@ public enum LibraryText {
         case "extra high usage": return "Utilisation très élevée"
         default: break
         }
+        // `18GB - 19GB`: the size depends on the platform.
+        let ends = trimmed.components(separatedBy: " - ")
+        if ends.count == 2 { return ends.map { size($0, french: true) }.joined(separator: " - ") }
         guard let match = firstMatch(sizePattern, in: trimmed) else { return value }
         let units = ["B": "o", "KB": "Ko", "MB": "Mo", "GB": "Go", "TB": "To", "PB": "Po"]
         guard let unit = units[match[2].uppercased()] else { return value }
         return decimal(match[1]) + "\u{00A0}" + unit
     }
 
-    /// Ages: `2 weeks ago` → `il y a 2 semaines`, `a month ago` → `il y a 1 mois`, `yesterday` → `hier`.
+    /// Dates (`December 15, 2026` → `15 décembre 2026`) and ages: `2 weeks ago` → `il y a 2 semaines`,
+    /// `a month ago` → `il y a 1 mois`, `yesterday` → `hier`.
     public static func age(_ value: String, french: Bool) -> String {
         guard french else { return value }
+        let english = Date.FormatStyle(locale: Locale(identifier: "en_US"), timeZone: .gmt).month(.wide).day().year()
+        if let date = try? Date(value, strategy: english.parseStrategy) {
+            return date.formatted(Date.FormatStyle(locale: Locale(identifier: "fr_FR"), timeZone: .gmt).day().month(.wide).year())
+        }
         let words = value.lowercased().split(whereSeparator: \.isWhitespace)
         if words == ["yesterday"] { return "hier" }
         guard words.count == 3, words[2] == "ago" else { return value }

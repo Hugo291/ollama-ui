@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ollama GUI</title>
-  <meta name="description" content="A native macOS app to manage your Ollama models: pull, update, inspect, load, customize and chat. Windows version 2.2 also available.">
-  <meta property="og:title" content="Ollama GUI">
+  <title>Ollama UI: the Ollama model manager for Mac</title>
+  <meta name="description" content="A native Ollama model manager for macOS: see which models fit your Mac, then pull, update, inspect, load, customize and chat. Free and open source. Formerly Ollama GUI.">
+  <meta property="og:title" content="Ollama UI">
   <meta property="og:description" content="Manage your Ollama models on your Mac, without the terminal.">
-  <meta property="og:image" content="https://hugo291.github.io/ollama-gui/screenshots/models.png">
+  <meta property="og:image" content="https://hugo291.github.io/ollama-ui/screenshots/models.png">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="icon.png">
   <style>
@@ -129,11 +129,11 @@
 <body>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="#"><img src="icon.png" alt="">Ollama GUI</a>
+      <a class="brand" href="#"><img src="icon.png" alt="">Ollama UI</a>
       <nav>
         <a class="hide-small" href="#features"><span lang="en">Features</span><span lang="fr">Fonctions</span></a>
         <a class="hide-small" href="#install"><span lang="en">Install</span><span lang="fr">Installation</span></a>
-        <a href="https://github.com/Hugo291/ollama-gui">GitHub</a>
+        <a href="https://github.com/Hugo291/ollama-ui">GitHub</a>
         <button class="lang-switch" type="button" id="lang-switch" aria-label="Language / Langue">FR</button>
       </nav>
     </header>
@@ -141,33 +141,33 @@
 
   <main>
     <div class="wrap hero">
-      <img class="icon" src="icon.png" alt="Ollama GUI icon" width="112" height="112">
-      <h1>Ollama GUI</h1>
+      <img class="icon" src="icon.png" alt="Ollama UI icon" width="112" height="112">
+      <h1>Ollama UI</h1>
       <p class="tagline">
-        <span lang="en">A native Mac app to manage your Ollama models. Pull, update, inspect, load, customize and chat, without the terminal.</span>
-        <span lang="fr">Une app Mac native pour gérer vos modèles Ollama. Téléchargez, mettez à jour, inspectez, chargez, personnalisez et discutez, sans le terminal.</span>
+        <span lang="en">The native Ollama model manager for Mac. See which models fit, then pull, update, inspect, load, customize and chat, without the terminal.</span>
+        <span lang="fr">L’app Mac native pour gérer vos modèles Ollama. Voyez lesquels tiennent sur votre Mac, puis téléchargez, mettez à jour, inspectez, chargez, personnalisez et discutez, sans le terminal.</span>
       </p>
       <div class="downloads">
-        <a class="button" id="dl-mac" href="https://github.com/Hugo291/ollama-gui/releases/latest/download/OllamaGUI-macOS.dmg">
+        <a class="button" id="dl-mac" href="https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           <span><span lang="en">Download for macOS</span><span lang="fr">Télécharger pour macOS</span></span>
         </a>
-        <a class="button" id="dl-win" href="https://github.com/Hugo291/ollama-gui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe">
+        <a class="button" id="dl-win" href="https://github.com/Hugo291/ollama-ui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           <span><span lang="en">Windows (version 2.2)</span><span lang="fr">Windows (version 2.2)</span></span>
         </a>
       </div>
       <p class="meta"><span lang="en">or in Terminal:</span><span lang="fr">ou dans le Terminal :</span></p>
       <div class="command">
-        <code>curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-gui/main/install.sh | sh</code>
+        <code>curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-ui/main/install.sh | sh</code>
         <button type="button">
           <span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span lang="en">Copy</span><span lang="fr">Copier</span></span>
           <span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span lang="en">Copied</span><span lang="fr">Copié</span></span>
         </button>
       </div>
       <p class="meta">
-        <span lang="en">Free and open source (MIT) · macOS 14+ (Apple silicon and Intel) · Windows 10 and 11 (64-bit): version 2.2, no longer updated · <a href="https://github.com/Hugo291/ollama-gui/releases">All releases</a></span>
-        <span lang="fr">Gratuit et open source (MIT) · macOS 14+ (Apple silicon et Intel) · Windows 10 et 11 (64 bits) : version 2.2, sans mises à jour · <a href="https://github.com/Hugo291/ollama-gui/releases">Toutes les versions</a></span>
+        <span lang="en">Free and open source (MIT) · macOS 14+ (Apple silicon and Intel) · Windows 10 and 11 (64-bit): version 2.2, no longer updated · <a href="https://github.com/Hugo291/ollama-ui/releases">All releases</a></span>
+        <span lang="fr">Gratuit et open source (MIT) · macOS 14+ (Apple silicon et Intel) · Windows 10 et 11 (64 bits) : version 2.2, sans mises à jour · <a href="https://github.com/Hugo291/ollama-ui/releases">Toutes les versions</a></span>
       </p>
       <img class="shot" src="screenshots/models.png" alt="The Models page: installed models with their size, parameters and capabilities, and the details of the selected model" width="1600" height="970">
     </div>
@@ -176,8 +176,8 @@
       <div class="wrap">
         <h2><span lang="en">Everything about your models, in one place</span><span lang="fr">Tout sur vos modèles, au même endroit</span></h2>
         <p class="lead">
-          <span lang="en">Ollama GUI talks to the Ollama REST API of this Mac or of any server on your network.</span>
-          <span lang="fr">Ollama GUI utilise l'API REST d'Ollama sur ce Mac ou sur n'importe quel serveur de votre réseau.</span>
+          <span lang="en">Ollama UI talks to the Ollama REST API of this Mac or of any server on your network.</span>
+          <span lang="fr">Ollama UI utilise l'API REST d'Ollama sur ce Mac ou sur n'importe quel serveur de votre réseau.</span>
         </p>
         <div class="grid">
           <div class="card">
@@ -193,7 +193,7 @@
           <div class="card">
             <div class="glyph" style="background:#ff9500"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
             <h3><span lang="en">Discover</span><span lang="fr">Découvrir</span></h3>
-            <p><span lang="en">Search the ollama.com library, filter by capability, browse every tag with its size and context window, and pull with live progress.</span><span lang="fr">Recherchez dans la bibliothèque ollama.com, filtrez par capacité, parcourez chaque tag avec sa taille et son contexte, et téléchargez avec la progression en direct.</span></p>
+            <p><span lang="en">Search the ollama.com library, filter by capability, and see for every tag whether it fits your Mac, with its size and context window. Pull with live progress, and a check of the free disk space.</span><span lang="fr">Recherchez dans la bibliothèque ollama.com, filtrez par capacité, et voyez pour chaque tag s’il tient sur votre Mac, avec sa taille et son contexte. Téléchargez avec la progression en direct, et un contrôle de l’espace disque libre.</span></p>
           </div>
           <div class="card">
             <div class="glyph" style="background:#af52de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg></div>
@@ -242,7 +242,7 @@
             <h3>macOS</h3>
             <p><span lang="en">In Terminal:</span><span lang="fr">Dans le Terminal :</span></p>
             <div class="command">
-              <code>curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-gui/main/install.sh | sh</code>
+              <code>curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-ui/main/install.sh | sh</code>
               <button type="button">
                 <span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span lang="en">Copy</span><span lang="fr">Copier</span></span>
                 <span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span lang="en">Copied</span><span lang="fr">Copié</span></span>
@@ -250,14 +250,14 @@
             </div>
             <p><span lang="en">Or by hand:</span><span lang="fr">Ou à la main :</span></p>
             <ol>
-              <li><span lang="en">Download <a href="https://github.com/Hugo291/ollama-gui/releases/latest/download/OllamaGUI-macOS.dmg">OllamaGUI-macOS.dmg</a>, open it and drag Ollama GUI to Applications.</span><span lang="fr">Téléchargez <a href="https://github.com/Hugo291/ollama-gui/releases/latest/download/OllamaGUI-macOS.dmg">OllamaGUI-macOS.dmg</a>, ouvrez-le et glissez Ollama GUI dans Applications.</span></li>
+              <li><span lang="en">Download <a href="https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg">OllamaUI-macOS.dmg</a>, open it and drag Ollama UI to Applications.</span><span lang="fr">Téléchargez <a href="https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg">OllamaUI-macOS.dmg</a>, ouvrez-le et glissez Ollama UI dans Applications.</span></li>
               <li><span lang="en">The app is not notarized: the first time, right-click it and choose <b>Open</b>.</span><span lang="fr">L'app n'est pas notarisée : la première fois, clic droit puis <b>Ouvrir</b>.</span></li>
             </ol>
           </div>
           <div class="card">
             <h3>Windows <small>(version 2.2)</small></h3>
             <ol>
-              <li><span lang="en">Run <a href="https://github.com/Hugo291/ollama-gui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe">OllamaGUI-Windows-Setup.exe</a>. No administrator rights needed. Version 2.2 stays available but is no longer updated.</span><span lang="fr">Lancez <a href="https://github.com/Hugo291/ollama-gui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe">OllamaGUI-Windows-Setup.exe</a>. Aucun droit administrateur requis. La version 2.2 reste disponible, sans mises à jour.</span></li>
+              <li><span lang="en">Run <a href="https://github.com/Hugo291/ollama-ui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe">OllamaGUI-Windows-Setup.exe</a>. No administrator rights needed. Version 2.2 stays available but is no longer updated.</span><span lang="fr">Lancez <a href="https://github.com/Hugo291/ollama-ui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe">OllamaGUI-Windows-Setup.exe</a>. Aucun droit administrateur requis. La version 2.2 reste disponible, sans mises à jour.</span></li>
               <li><span lang="en">The installer is not code-signed: if SmartScreen warns you, choose <b>More info → Run anyway</b>.</span><span lang="fr">L'installeur n'est pas signé : si SmartScreen s'affiche, choisissez <b>Informations complémentaires → Exécuter quand même</b>.</span></li>
             </ol>
           </div>
@@ -269,8 +269,8 @@
   <footer>
     <div class="wrap">
       <div>
-        <span lang="en">MIT License · An independent project, not affiliated with Ollama · <a href="https://github.com/Hugo291/ollama-gui">Source code</a></span>
-        <span lang="fr">Licence MIT · Un projet indépendant, sans lien avec Ollama · <a href="https://github.com/Hugo291/ollama-gui">Code source</a></span>
+        <span lang="en">MIT License · An independent project, not affiliated with Ollama · <a href="https://github.com/Hugo291/ollama-ui">Source code</a></span>
+        <span lang="fr">Licence MIT · Un projet indépendant, sans lien avec Ollama · <a href="https://github.com/Hugo291/ollama-ui">Code source</a></span>
       </div>
       <a class="slint" href="https://slint.dev" aria-label="Windows version made with Slint">
         <img class="light-logo" src="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-light.svg" alt="Made with Slint">

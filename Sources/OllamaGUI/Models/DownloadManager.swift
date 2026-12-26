@@ -107,6 +107,16 @@ final class DownloadTask: Identifiable {
     }
 }
 
+/// A pull that this Mac has no room for, stopped before it fills the disk.
+struct DiskSpaceError: LocalizedError {
+    let needed: Int64
+    let free: Int64
+
+    var errorDescription: String? {
+        String(localized: "Not enough disk space: \(Format.bytes(needed)) to download, \(Format.bytes(free)) free.")
+    }
+}
+
 @MainActor
 @Observable
 final class DownloadManager {
@@ -114,6 +124,9 @@ final class DownloadManager {
 
     /// Called when a pull finishes successfully.
     @ObservationIgnored var onCompleted: ((DownloadTask) -> Void)?
+
+    /// Free disk space where a server keeps its models, when it runs on this Mac.
+    @ObservationIgnored var freeSpace: ((UUID) -> Int64?)?
 
     var activeTasks: [DownloadTask] { tasks.filter(\.isActive) }
     var activeCount: Int { tasks.lazy.filter(\.isActive).count }
@@ -161,8 +174,17 @@ final class DownloadManager {
         download.task = Task { [weak self, download] in
             let outcome: DownloadTask.State
             do {
+                var checkedBytes: Int64 = 0
                 for try await event in download.client.pull(download.modelName) {
                     download.apply(event)
+                    // Ollama announces the layers one after the other: check again when the total grows.
+                    if download.totalBytes > checkedBytes {
+                        checkedBytes = download.totalBytes
+                        let needed = download.totalBytes - download.completedBytes
+                        if let free = self?.freeSpace?(download.serverID), needed > free {
+                            throw DiskSpaceError(needed: needed, free: free)
+                        }
+                    }
                 }
                 if Task.isCancelled {
                     outcome = .cancelled

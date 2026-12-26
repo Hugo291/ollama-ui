@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds "Ollama GUI.app" (universal arm64 + x86_64) into dist/, plus a zip and a disk image for releases.
+# Builds "Ollama UI.app" (universal arm64 + x86_64) into dist/, plus a zip and a disk image for releases.
 #
 #   scripts/build-app.sh                  # release build, version from VERSION
 #   ARCHS=arm64 scripts/build-app.sh      # faster, Apple silicon only
@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP_NAME="Ollama GUI"
+APP_NAME="Ollama UI"
 EXECUTABLE="OllamaGUI"
 VERSION="${VERSION:-$(cat VERSION)}"
 BUILD_NUMBER="${BUILD_NUMBER:-$(git rev-list --count HEAD 2>/dev/null || echo 1)}"
@@ -47,13 +47,21 @@ codesign --force --timestamp=none --sign "${CODESIGN_IDENTITY:--}" "$APP"
 codesign --verify --strict "$APP"
 
 # A stable name, so that the "latest release" download links keep working.
-ZIP="$DIST/OllamaGUI-macOS.zip"
+ZIP="$DIST/OllamaUI-macOS.zip"
 rm -f "$ZIP"
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
 
+# Versions 3.0 and 3.1, named Ollama GUI, look for their update in this archive, under this name.
+OLD_NAME="$(mktemp -d)"
+cp -R "$APP" "$OLD_NAME/Ollama GUI.app"
+OLD_ZIP="$DIST/OllamaGUI-macOS.zip"
+rm -f "$OLD_ZIP"
+ditto -c -k --sequesterRsrc --keepParent "$OLD_NAME/Ollama GUI.app" "$OLD_ZIP"
+rm -rf "$OLD_NAME"
+
 # The download for people: the app beside a shortcut to Applications.
 # install.sh and the in-app update keep the zip, which needs no mounting.
-DMG="$DIST/OllamaGUI-macOS.dmg"
+DMG="$DIST/OllamaUI-macOS.dmg"
 STAGE="$(mktemp -d)"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
@@ -62,6 +70,6 @@ hdiutil create -quiet -ov -format UDZO -volname "$APP_NAME" -srcfolder "$STAGE" 
 rm -rf "$STAGE"
 
 echo "✓ $APP"
-for file in "$ZIP" "$DMG"; do
+for file in "$ZIP" "$OLD_ZIP" "$DMG"; do
     echo "✓ $file ($(du -h "$file" | cut -f1 | tr -d ' '))"
 done

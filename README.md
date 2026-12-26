@@ -1,18 +1,20 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" alt="Ollama GUI icon">
+  <img src="docs/icon.png" width="128" alt="Ollama UI icon">
 </p>
 
-<h1 align="center">Ollama GUI</h1>
+<h1 align="center">Ollama UI</h1>
 
 <p align="center">
-  A native macOS app to manage your <a href="https://ollama.com">Ollama</a> models.<br>
-  Browse, pull, update, inspect, load, customize and test models without the terminal.
+  The <a href="https://ollama.com">Ollama</a> model manager for Mac: a native app, not a web page.<br>
+  See which models fit your Mac, then pull, update, inspect, load, customize and test them without the terminal.
 </p>
 
+<p align="center"><sub>Named Ollama GUI until version 3.1.</sub></p>
+
 <p align="center">
-  <a href="https://github.com/Hugo291/ollama-gui/releases/latest/download/OllamaGUI-macOS.dmg"><b>Download for macOS</b></a> ·
-  <a href="https://github.com/Hugo291/ollama-gui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe">Windows (version 2.2)</a> ·
-  <a href="https://hugo291.github.io/ollama-gui/">Website</a> ·
+  <a href="https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg"><b>Download for macOS</b></a> ·
+  <a href="https://github.com/Hugo291/ollama-ui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe">Windows (version 2.2)</a> ·
+  <a href="https://hugo291.github.io/ollama-ui/">Website</a> ·
   <a href="#français">Français</a>
 </p>
 
@@ -31,6 +33,8 @@
 **Downloads and library**
 - Pull any model (`gemma3`, `qwen3:8b`, `hf.co/…`) with live progress, speed and time remaining; cancel and retry.
 - **Discover** the ollama.com library: search, filter by capability, sort by popularity or date, scroll through every result, browse every tag with its size and context window, and pull in one click.
+- **What fits this Mac**: every tag is marked Fits, Tight or Too big for the memory your Mac can give to models, and one checkbox hides what is too big.
+- **Disk space**: the free space is shown beside the size of your models, a name you type shows its download size first (Hugging Face models too), and a pull that would fill the disk stops with a clear message (as soon as one local model is installed, which tells the app where Ollama keeps them).
 
 **Memory**
 - Loaded models with memory used, CPU/GPU split, context size and a countdown to unload.
@@ -57,18 +61,18 @@
 Install and start [Ollama](https://ollama.com/download) first, on this Mac or on a machine the app can reach.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-gui/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-ui/main/install.sh | sh
 ```
 
 This installs the latest release in your Applications folder and opens it. Run it again to update, or use the **Update** button of the app.
 
 Or by hand:
 
-1. Download [`OllamaGUI-macOS.dmg`](https://github.com/Hugo291/ollama-gui/releases/latest/download/OllamaGUI-macOS.dmg), open it and drag **Ollama GUI** to the Applications folder.
+1. Download [`OllamaUI-macOS.dmg`](https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg), open it and drag **Ollama UI** to the Applications folder.
 2. The app is signed ad hoc, not notarized: the first time, right-click it and choose **Open**, or run:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Ollama GUI.app"
+xattr -dr com.apple.quarantine "/Applications/Ollama UI.app"
 ```
 
 Requires macOS 14 Sonoma or later, on Apple silicon or Intel.
@@ -76,17 +80,17 @@ Requires macOS 14 Sonoma or later, on Apple silicon or Intel.
 ### Windows
 
 Version 2.2, written in Rust with [Slint](https://slint.dev), also runs on Windows 10 and 11 (64-bit). It stays available but is no longer updated:
-[`OllamaGUI-Windows-Setup.exe`](https://github.com/Hugo291/ollama-gui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe) (installer, no administrator rights needed) or [`OllamaGUI-Windows-Portable.exe`](https://github.com/Hugo291/ollama-gui/releases/download/v2.2.0/OllamaGUI-Windows-Portable.exe). The installer is not code-signed: if SmartScreen warns you, choose **More info → Run anyway**. Its source code is in [`legacy/rust-slint`](legacy/rust-slint).
+[`OllamaGUI-Windows-Setup.exe`](https://github.com/Hugo291/ollama-ui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe) (installer, no administrator rights needed) or [`OllamaGUI-Windows-Portable.exe`](https://github.com/Hugo291/ollama-ui/releases/download/v2.2.0/OllamaGUI-Windows-Portable.exe). The installer is not code-signed: if SmartScreen warns you, choose **More info → Run anyway**. Its source code is in [`legacy/rust-slint`](legacy/rust-slint).
 
 ## Build from source
 
 ```bash
-git clone https://github.com/Hugo291/ollama-gui.git
-cd ollama-gui
+git clone https://github.com/Hugo291/ollama-ui.git
+cd ollama-ui
 scripts/build-app.sh
 ```
 
-This builds a universal `dist/Ollama GUI.app`, `dist/OllamaGUI-macOS.dmg` and `dist/OllamaGUI-macOS.zip` (used by `install.sh` and the in-app update). Use `ARCHS=arm64 scripts/build-app.sh` for a faster Apple silicon-only build.
+This builds a universal `dist/Ollama UI.app`, `dist/OllamaUI-macOS.dmg` and `dist/OllamaUI-macOS.zip` (used by `install.sh` and the in-app update). Use `ARCHS=arm64 scripts/build-app.sh` for a faster Apple silicon-only build.
 
 Run the unit tests and the localization check:
 
@@ -106,6 +110,7 @@ CI builds, tests and smoke-tests the app on every push, and attaches the build t
 - **Updates**: the digest of a local model is the SHA-256 of its manifest. The app asks `registry.ollama.ai` for the digest of the current manifest (a `HEAD` request) and compares.
 - **Ollama versions**: reads the 100 most recent official GitHub releases and lists those with a macOS archive and checksums. Installation verifies the archive, stops the application and its bundled server, replaces the application, restarts it and checks the server version.
 - **App updates**: asks GitHub for the latest release at launch, then every six hours. Updating downloads the release archive, checks that it holds that version of the app, replaces the application and restarts it.
+- **What fits**: the limit is the one Metal sets for the GPU, which Ollama applies too (about 52 GB on a 64 GB Mac). The size of a model is compared with it: Fits leaves 20% for the context, Tight leaves 5%. It is an estimate: memory grows with the context window, and other apps use some too.
 - **Discover**: ollama.com has no public search API, so the app reads its public search and tags pages. If the site layout changes, Discover may show fewer details until the parser is updated; pulling by name always works.
 - **Servers**: an address without a port uses Ollama's default port 11434 (`192.168.1.20` → `http://192.168.1.20:11434`). The `OLLAMA_HOST` environment variable sets the default server.
 
@@ -119,20 +124,20 @@ CI builds, tests and smoke-tests the app on every push, and attaches the build t
 
 ## Privacy
 
-No analytics, no account. The app talks to the Ollama servers you configure, `ollama.com` when you open Discover, `registry.ollama.ai` when you check for model updates, and GitHub to look for a new version of the app and when you browse or install official Ollama releases in Settings.
+No analytics, no account. The app talks to the Ollama servers you configure, `ollama.com` when you open Discover, `registry.ollama.ai` when you check for model updates, the registry of a model (`registry.ollama.ai` or `hf.co`) when you type its name to pull it, and GitHub to look for a new version of the app and when you browse or install official Ollama releases in Settings.
 
 ## Français
 
-**Ollama GUI** est une app macOS native pour gérer vos modèles Ollama : liste des modèles installés (taille, paramètres, quantification, capacités), **sélection multiple** (⌘-clic, Maj-clic, ⌘A) pour mettre à jour, décharger ou supprimer plusieurs modèles d'un coup, détails complets, **recherche de mises à jour** sur le registre Ollama, téléchargement avec progression, bibliothèque ollama.com (recherche, tags, téléchargement en un clic), modèles en mémoire (chargement, déchargement, compte à rebours), duplication, renommage, **personnalisation** (prompt système et paramètres), suppression, et un **bac à sable** pour discuter avec un modèle et mesurer sa vitesse. Plusieurs serveurs, icône dans la barre des menus, apparence claire ou sombre, raccourcis clavier (⌘1–⌘5, ⌘N, ⌘R, ⇧⌘U, ⌘↩, ⌘D, ⌘⌫, ⌘A), interface en français et en anglais.
+**Ollama UI** (Ollama GUI jusqu’à la version 3.1) est une app macOS native pour gérer vos modèles Ollama : liste des modèles installés (taille, paramètres, quantification, capacités), **sélection multiple** (⌘-clic, Maj-clic, ⌘A) pour mettre à jour, décharger ou supprimer plusieurs modèles d'un coup, détails complets, **recherche de mises à jour** sur le registre Ollama, téléchargement avec progression, bibliothèque ollama.com (recherche, tags, téléchargement en un clic), **ce qui tient sur votre Mac** (Convient, Juste ou Trop gros pour chaque tag) et l’espace disque libre avant de télécharger, modèles en mémoire (chargement, déchargement, compte à rebours), duplication, renommage, **personnalisation** (prompt système et paramètres), suppression, et un **bac à sable** pour discuter avec un modèle et mesurer sa vitesse. Plusieurs serveurs, icône dans la barre des menus, apparence claire ou sombre, raccourcis clavier (⌘1–⌘5, ⌘N, ⌘R, ⇧⌘U, ⌘↩, ⌘D, ⌘⌫, ⌘A), interface en français et en anglais.
 
-Installation : dans le Terminal, `curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-gui/main/install.sh | sh` installe la dernière version dans Applications et l'ouvre. Ensuite, un bouton **Mettre à jour** apparaît dans la barre d'outils dès qu'une nouvelle version est publiée : un clic l'installe, relance l'app et affiche les nouveautés.
+Installation : dans le Terminal, `curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-ui/main/install.sh | sh` installe la dernière version dans Applications et l'ouvre. Ensuite, un bouton **Mettre à jour** apparaît dans la barre d'outils dès qu'une nouvelle version est publiée : un clic l'installe, relance l'app et affiche les nouveautés.
 
-À la main : téléchargez [`OllamaGUI-macOS.dmg`](https://github.com/Hugo291/ollama-gui/releases/latest/download/OllamaGUI-macOS.dmg), ouvrez-le, glissez l'app dans Applications, puis clic droit → **Ouvrir** au premier lancement (app non notarisée). macOS 14 Sonoma ou plus récent.
+À la main : téléchargez [`OllamaUI-macOS.dmg`](https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg), ouvrez-le, glissez l'app dans Applications, puis clic droit → **Ouvrir** au premier lancement (app non notarisée). macOS 14 Sonoma ou plus récent.
 
-Windows : la version 2.2 (Rust et Slint) reste disponible, sans mises à jour : [`OllamaGUI-Windows-Setup.exe`](https://github.com/Hugo291/ollama-gui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe).
+Windows : la version 2.2 (Rust et Slint) reste disponible, sans mises à jour : [`OllamaGUI-Windows-Setup.exe`](https://github.com/Hugo291/ollama-ui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe).
 
 ## License
 
-[MIT](LICENSE). Ollama GUI is an independent project, not affiliated with Ollama.
+[MIT](LICENSE). Ollama UI is an independent project, not affiliated with Ollama.
 
 The Windows version 2.2 is built with [Slint](https://slint.dev), used under the Slint Royalty-free License.

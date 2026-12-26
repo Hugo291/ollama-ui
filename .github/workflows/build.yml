@@ -27,24 +27,25 @@ jobs:
       - name: Smoke test
         # The app must still be running a few seconds after launch (no Ollama on the runner).
         run: |
-          "dist/Ollama GUI.app/Contents/MacOS/OllamaGUI" &
+          "dist/Ollama UI.app/Contents/MacOS/OllamaGUI" &
           pid=$!
           sleep 10
           kill -0 "$pid"
           kill "$pid"
       - uses: actions/upload-artifact@v7
         with:
-          name: OllamaGUI-macOS
+          name: OllamaUI-macOS
           path: |
+            dist/OllamaUI-macOS.zip
             dist/OllamaGUI-macOS.zip
-            dist/OllamaGUI-macOS.dmg
+            dist/OllamaUI-macOS.dmg
       - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/OllamaGUI-macOS.zip dist/OllamaGUI-macOS.dmg --clobber
+            gh release upload "$GITHUB_REF_NAME" dist/OllamaUI-macOS.zip dist/OllamaGUI-macOS.zip dist/OllamaUI-macOS.dmg --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/OllamaGUI-macOS.zip dist/OllamaGUI-macOS.dmg --title "Ollama GUI ${GITHUB_REF_NAME#v}" --generate-notes
+            gh release create "$GITHUB_REF_NAME" dist/OllamaUI-macOS.zip dist/OllamaGUI-macOS.zip dist/OllamaUI-macOS.dmg --title "Ollama UI ${GITHUB_REF_NAME#v}" --generate-notes
           fi

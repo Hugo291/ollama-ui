@@ -97,8 +97,8 @@ private struct GeneralSettingsView: View {
                     Text(verbatim: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "—")
                 }
                 LabeledContent {
-                    Link(destination: URL(string: "https://github.com/Hugo291/ollama-gui")!) {
-                        Text(verbatim: "github.com/Hugo291/ollama-gui")
+                    Link(destination: URL(string: "https://github.com/Hugo291/ollama-ui")!) {
+                        Text(verbatim: "github.com/Hugo291/ollama-ui")
                     }
                 } label: {
                     Text("Source Code")

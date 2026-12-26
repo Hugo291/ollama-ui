@@ -123,7 +123,7 @@ struct LibraryParserTests {
       <a href="/library/qwen3" class="group w-full">
         <div class="flex flex-col mb-1" title="qwen3">
           <h2 class="truncate text-xl font-medium"><span >qwen3</span></h2>
-          <p class="max-w-lg break-words text-neutral-800 text-md">Qwen3 &amp; friends: dense and MoE models.</p>
+          <p class="mt-1 line-clamp-2 text-[15px] leading-6 text-black sm:col-span-2">Qwen3 &amp; friends: dense and MoE models.</p>
         </div>
         <div class="flex flex-col">
           <div class="flex flex-wrap space-x-2">
@@ -132,11 +132,11 @@ struct LibraryParserTests {
             <span class="inline-flex my-1 items-center rounded-md bg-[#ddf4ff] px-2">0.6b</span>
             <span class="inline-flex my-1 items-center rounded-md bg-[#ddf4ff] px-2">235b</span>
           </div>
-          <p class="my-1 flex space-x-5 text-[13px] font-medium text-neutral-500">
-            <span class="flex items-center"><svg></svg><span >21.4M</span><span class="hidden sm:flex">&nbsp;Pulls</span></span>
-            <span class="flex items-center"><svg></svg><span >58</span><span class="hidden sm:flex">&nbsp;Tags</span></span>
-            <span class="flex items-center" title="Jul 1, 2026"><svg></svg><span class="hidden sm:flex">Updated&nbsp;</span><span >2 months ago</span></span>
-          </p>
+          <span class="flex-none text-[15px] tabular-nums text-muted" title="Updated July 1, 2026">2mo</span>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-sm text-black/60 sm:col-span-2">
+            <span class="inline-flex items-center gap-1.5" title="21,412,345 downloads"><svg class="flex-none"><path d="M12"/></svg><span >21.4M</span></span>
+            <span class="inline-flex items-center gap-1.5"><svg class="flex-none"><circle cx="8.2"/></svg><span >58 tags</span></span>
+          </div>
         </div>
       </a>
     </li>
@@ -185,7 +185,7 @@ struct LibraryParserTests {
         #expect(qwen.sizes == ["0.6b", "235b"])
         #expect(qwen.pulls == "21.4M")
         #expect(qwen.tagCount == "58")
-        #expect(qwen.updated == "2 months ago")
+        #expect(qwen.updated == "July 1, 2026")
         #expect(qwen.pageURL.absoluteString == "https://ollama.com/library/qwen3")
 
         let community = results[1]

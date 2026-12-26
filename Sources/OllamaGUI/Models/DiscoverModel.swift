@@ -10,6 +10,8 @@ final class DiscoverModel {
     var filter: LibraryFilter = .all
     var sort: LibrarySort = .popular
     var selection: LibraryModel.ID?
+    /// Hides the tags that are too big for this Mac.
+    var onlyFitting = false
 
     private(set) var results: [LibraryModel] = []
     private(set) var isLoading = false

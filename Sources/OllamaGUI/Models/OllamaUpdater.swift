@@ -102,13 +102,13 @@ enum OllamaUpdateError: LocalizedError {
         case .invalidArchive:
             return String(localized: "The downloaded archive does not contain a valid Ollama application.")
         case .permissionDenied:
-            return String(localized: "Ollama GUI does not have permission to replace Ollama in Applications.")
+            return String(localized: "Ollama UI does not have permission to replace Ollama in Applications.")
         case .applicationStillRunning:
             return String(localized: "Ollama could not be stopped. The installed application has not been replaced.")
         case .unexpectedRelease:
-            return String(localized: "The downloaded archive does not contain this version of Ollama GUI.")
+            return String(localized: "The downloaded archive does not contain this version of Ollama UI.")
         case .notReplaceable:
-            return String(localized: "Ollama GUI cannot replace itself here. Move it to the Applications folder, then try again.")
+            return String(localized: "Ollama UI cannot replace itself here. Move it to the Applications folder, then try again.")
         }
     }
 }
@@ -275,7 +275,7 @@ struct OllamaUpdater {
     }
 }
 
-/// Updates Ollama GUI itself from its GitHub releases.
+/// Updates Ollama UI itself from its GitHub releases.
 enum AppUpdater {
     /// Development builds run outside an application bundle and have no version: they are never updated.
     static let currentVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
@@ -299,7 +299,7 @@ enum AppUpdater {
         try await Task.detached { try OllamaUpdater.extract(archive: archiveURL, into: temporary) }.value
 
         // A release whose app has another version would be offered again after each update.
-        let application = temporary.appending(path: "Ollama GUI.app", directoryHint: .isDirectory)
+        let application = temporary.appending(path: "Ollama UI.app", directoryHint: .isDirectory)
         guard let bundle = Bundle(url: application),
               bundle.bundleIdentifier == Bundle.main.bundleIdentifier,
               bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String == release.version else {
