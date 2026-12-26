@@ -78,7 +78,7 @@ Homebrew checks the archive against the checksum of the release. The app is not 
 Or by hand:
 
 1. Download [`OllamaUI-macOS.dmg`](https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg), open it and drag **Ollama UI** to the Applications folder.
-2. The app is signed ad hoc, not notarized: the first time, right-click it and choose **Open**, or run:
+2. The app is signed ad hoc, not notarized, so macOS blocks its first launch. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**, or run:
 
 ```bash
 xattr -dr com.apple.quarantine "/Applications/Ollama UI.app"
@@ -144,7 +144,7 @@ Installation : dans le Terminal, `curl -fsSL https://raw.githubusercontent.com/H
 
 Avec [Homebrew](https://brew.sh) : `brew tap hugo291/ollama-ui https://github.com/Hugo291/ollama-ui`, puis `brew install --cask hugo291/ollama-ui/ollama-ui`. Homebrew affiche la commande qui autorise le premier lancement (app non notarisée).
 
-À la main : téléchargez [`OllamaUI-macOS.dmg`](https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg), ouvrez-le, glissez l'app dans Applications, puis clic droit → **Ouvrir** au premier lancement (app non notarisée). macOS 14 Sonoma ou plus récent.
+À la main : téléchargez [`OllamaUI-macOS.dmg`](https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg), ouvrez-le, glissez l'app dans Applications, puis ouvrez-la une première fois : macOS la bloque (app non notarisée). Allez dans **Réglages Système → Confidentialité et sécurité** et cliquez sur **Ouvrir quand même**. macOS 14 Sonoma ou plus récent.
 
 Windows : la version 2.2 (Rust et Slint) reste disponible, sans mises à jour : [`OllamaGUI-Windows-Setup.exe`](https://github.com/Hugo291/ollama-ui/releases/download/v2.2.0/OllamaGUI-Windows-Setup.exe).
 
