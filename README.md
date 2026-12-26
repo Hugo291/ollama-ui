@@ -66,6 +66,15 @@ curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-ui/main/install.sh |
 
 This installs the latest release in your Applications folder and opens it. Run it again to update, or use the **Update** button of the app.
 
+With [Homebrew](https://brew.sh):
+
+```bash
+brew tap hugo291/ollama-ui https://github.com/Hugo291/ollama-ui
+brew install --cask hugo291/ollama-ui/ollama-ui
+```
+
+Homebrew checks the archive against the checksum of the release. The app is not notarized, so macOS blocks its first launch: Homebrew shows the command that allows it. Later versions come from the **Update** button, or from `brew upgrade --cask --greedy ollama-ui`.
+
 Or by hand:
 
 1. Download [`OllamaUI-macOS.dmg`](https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg), open it and drag **Ollama UI** to the Applications folder.
@@ -102,7 +111,7 @@ Xcode is not required: the Swift toolchain of the Command Line Tools is enough. 
 
 Translations live in `Resources/<language>.lproj`. `scripts/check-l10n.py` lists the interface strings that a translation is missing.
 
-CI builds, tests and smoke-tests the app on every push, and attaches the build to the release when a `v*` tag is pushed.
+CI builds, tests and smoke-tests the app on every push. When a `v*` tag is pushed, it attaches the build to the release and updates the version and checksum in `Casks/ollama-ui.rb`.
 
 ## How it works
 
@@ -119,6 +128,7 @@ CI builds, tests and smoke-tests the app on every push, and attaches the build t
 | `Sources/OllamaKit` | Ollama API client, registry update checks, ollama.com parser, Markdown blocks (unit tested) |
 | `Sources/OllamaGUI` | SwiftUI app |
 | `Resources` | `Info.plist`, icon, English and French strings |
+| `Casks` | Homebrew cask |
 | `scripts` | build, test, icon and localization scripts |
 | `legacy/rust-slint` | Version 2, in Rust and Slint, for macOS and Windows (no longer updated) |
 
@@ -131,6 +141,8 @@ No analytics, no account. The app talks to the Ollama servers you configure, `ol
 **Ollama UI** (Ollama GUI jusqu’à la version 3.1) est une app macOS native pour gérer vos modèles Ollama : liste des modèles installés (taille, paramètres, quantification, capacités), **sélection multiple** (⌘-clic, Maj-clic, ⌘A) pour mettre à jour, décharger ou supprimer plusieurs modèles d'un coup, détails complets, **recherche de mises à jour** sur le registre Ollama, téléchargement avec progression, bibliothèque ollama.com (recherche, tags, téléchargement en un clic), **ce qui tient sur votre Mac** (Convient, Juste ou Trop gros pour chaque tag) et l’espace disque libre avant de télécharger, modèles en mémoire (chargement, déchargement, compte à rebours), duplication, renommage, **personnalisation** (prompt système et paramètres), suppression, et un **bac à sable** pour discuter avec un modèle et mesurer sa vitesse. Plusieurs serveurs, icône dans la barre des menus, apparence claire ou sombre, raccourcis clavier (⌘1–⌘5, ⌘N, ⌘R, ⇧⌘U, ⌘↩, ⌘D, ⌘⌫, ⌘A), interface en français et en anglais.
 
 Installation : dans le Terminal, `curl -fsSL https://raw.githubusercontent.com/Hugo291/ollama-ui/main/install.sh | sh` installe la dernière version dans Applications et l'ouvre. Ensuite, un bouton **Mettre à jour** apparaît dans la barre d'outils dès qu'une nouvelle version est publiée : un clic l'installe, relance l'app et affiche les nouveautés.
+
+Avec [Homebrew](https://brew.sh) : `brew tap hugo291/ollama-ui https://github.com/Hugo291/ollama-ui`, puis `brew install --cask hugo291/ollama-ui/ollama-ui`. Homebrew affiche la commande qui autorise le premier lancement (app non notarisée).
 
 À la main : téléchargez [`OllamaUI-macOS.dmg`](https://github.com/Hugo291/ollama-ui/releases/latest/download/OllamaUI-macOS.dmg), ouvrez-le, glissez l'app dans Applications, puis clic droit → **Ouvrir** au premier lancement (app non notarisée). macOS 14 Sonoma ou plus récent.
 
